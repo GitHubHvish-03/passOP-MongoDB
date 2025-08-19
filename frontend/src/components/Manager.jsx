@@ -16,10 +16,9 @@ const Manager = () => {
     const [passwordArray, SetpasswordArray] = useState([]);
 
     const getPasswords = async () => {
-        let r = await fetch('http://localhost:3000/');
-        let passwords = await r.json();
-        console.log(passwords);
-        SetpasswordArray(passwords);
+        let req = await fetch("http://localhost:3000/")
+        let passwords = await req.json()
+        SetpasswordArray(passwords)
 
     }
     useEffect(() => {
@@ -47,10 +46,8 @@ const Manager = () => {
             SetpasswordArray([...passwordArray, { ...form, id: uuidv4() }])
             await fetch("http://localhost:3000/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, id: uuidv4() }) })
 
-
             // Otherwise clear the form and show toast
-
-            setForm({ site: "", username: "", password: "" });
+            setForm({ site: "", username: "", password: "" })
             // console.log([...passwordArray, form]);// this is the new data after adding
             visibilityRef.current.src = 'icons/eye.png';
 
@@ -98,7 +95,7 @@ const Manager = () => {
         let c = confirm('Do you really want to delete this Password');
         if (c) {
 
-            SetpasswordArray(passwordArray.filter(item => item.id !== id));
+            SetpasswordArray(passwordArray.filter(item => item.id !== id))
 
             await fetch("http://localhost:3000/", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
 
